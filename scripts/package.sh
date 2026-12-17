@@ -11,6 +11,7 @@ mkdir -p "$DIST"
 cd "$ROOT"
 cp index.html styles.css app.js domain.js store.js sw.js manifest.webmanifest "$DIST/"
 cp -R icons "$DIST/"
+: > "$DIST/.nojekyll"
 
 echo "已生成 $DIST"
 du -sh "$DIST"

@@ -4,6 +4,14 @@
 
 > 这是一个 **PWA（可安装网页应用）**，不是签名 `.ipa`。无需 Apple 开发者账号、年费或 SideStore，直接通过 Safari「添加到主屏幕」使用。首次安装需要能通过 HTTPS 打开站点，安装后可离线使用；数据只保存在这台设备。
 
+## 在线地址
+
+- **直接使用**：<https://adfnekc.github.io/bianji-pwa/>
+- 源码仓库：<https://github.com/adfnekc/bianji-pwa>
+- 部署方式：GitHub Pages，`gh-pages` 分支根目录由 `dist/` 发布（仓库为公开仓库，站点为静态 HTTPS）。
+
+用 iPhone 的 **Safari** 打开在线地址，然后按下面的「在 iPhone 上安装」操作即可。
+
 ## 界面预览
 
 | 首页 | 日历 | 统计 |
@@ -43,21 +51,30 @@ iOS 上的主屏幕 Web App 没有“离线本地定时通知”能力：
 
 ## 在 iPhone 上安装
 
-1. 把 `dist/`（`npm run pack` 生成）部署到任意支持 HTTPS 的静态托管，例如 Cloudflare Pages、Netlify、GitHub Pages、Vercel 或你自己的 HTTPS 服务器。当前项目不固定任何托管商，所有资源都是相对路径，放在子目录也能用。
+1. 用 iPhone 的 **Safari** 打开 <https://adfnekc.github.io/bianji-pwa/>。它已经部署在 GitHub Pages 上，无需再上传文件。必须通过 Safari 的「分享」安装，Chrome/微信内置浏览器里的“添加到主屏幕”不会得到完整的独立 PWA 体验。
+2. 点底部工具栏的「分享」→「添加到主屏幕」→ 名称保留「便记」→「添加」。
+3. 从主屏幕打开一次「便记」，保持联网几秒钟，让 Service Worker 完成应用壳预缓存；之后即可离线使用。
+4. 建议做一次飞行模式验收：打开「便记」应能正常进入、新增记录、切换日历和统计。如果站点没有 HTTPS，Service Worker 不会生效，也就无法可靠离线。
+
+### 自行托管或迁移
+
+如果以后想换域名或换托管，`dist/`（`npm run pack` 生成）可直接上传到任意支持 HTTPS 的静态托管，例如 Cloudflare Pages、Netlify、Vercel 或你自己的 HTTPS 服务器。所有资源都是相对路径，放在子目录也能用。
+
+1. 把 `dist/` 部署到目标静态托管。
    - Cloudflare Pages：进入 Workers & Pages → 创建 Pages → 直接上传资源，上传 `dist/` 文件夹。
    - Netlify Drop：把 `dist/` 拖到站点即可得到一个 HTTPS 地址。
-   - GitHub Pages：把 `dist/` 内容放到 Pages 分支或目录。
+   - GitHub Pages：把 `dist/` 内容放到 `gh-pages` 分支根目录，并在仓库 Settings → Pages 中选择该分支。
+   - Vercel：导入仓库，将输出目录（Output Directory）设为 `dist`。
    - 如需完全不让陌生人访问，可以给静态站点加访问控制；数据本身不会上传，公开托管的只是应用文件。
-2. 用 iPhone 的 **Safari** 打开该 HTTPS 地址。必须通过 Safari 的「分享」安装，Chrome/微信内置浏览器里的“添加到主屏幕”不会得到完整的独立 PWA 体验。
-3. 点底部工具栏的「分享」→「添加到主屏幕」→ 名称保留「便记」→「添加」。
-4. 从主屏幕打开一次「便记」，保持联网几秒钟，让 Service Worker 完成应用壳预缓存；之后即可离线使用。
-5. 建议做一次飞行模式验收：打开「便记」应能正常进入、新增记录、切换日历和统计。如果站点没有 HTTPS，Service Worker 不会生效，也就无法可靠离线。
+2. 用 iPhone 的 **Safari** 打开新的 HTTPS 地址，按上面的步骤添加到主屏幕。
+3. 旧站点的本地数据**不会跟随域名迁移**：请先在旧站点导出 JSON 备份，再到新站点导入。
 
 ### 版本与更新
 
 - 部署新版本后，把 `sw.js` 顶部的 `CACHE_NAME`（当前 `bianji-pwa-v1`）改成新版本号，再发布。否则设备会继续读取已缓存的旧资源。
 - 更新后，已安装的主屏幕 App 需要在联网状态重新打开，让新的 Service Worker 接管；必要时关闭 App 再重新打开一次。
 - 更改域名或端口后，浏览器会视为新的站点，原有本地数据不会跟随；请先在旧站点导出备份，再在新站点导入。
+- 当前 GitHub Pages 的更新流程：修改源码并提交到 `main` → 执行 `npm run pack` → 把 `dist/` 的内容更新到 `gh-pages` 分支根目录并推送 → 等待 Pages 构建完成。`dist/` 中带有 `.nojekyll`，避免 Jekyll 处理静态资源。
 
 ### 不想公开托管时
 
@@ -103,6 +120,7 @@ bianji-pwa/
   - 断网后刷新：Service Worker 从缓存加载应用，记录仍从 localStorage 恢复；
   - 整个流程没有发起外部网络请求；manifest、Service Worker、图标等资源均返回 200。
 - 截图由同一浏览器环境生成，保存在 `screenshots/`。
+- **GitHub Pages 线上部署**：已发布到 <https://adfnekc.github.io/bianji-pwa/>，并做 HTTPS 线上加载、Service Worker 注册、离线刷新和新增记录验证（以实际部署后的验收记录为准）。
 
 ### 尚未在真机验证
 
