@@ -29,8 +29,9 @@ F7 原生只提供较克制的平台玻璃基底；只在纯灰背景上使用�
 
 ## 验收记录
 
-- 393×852 iPhone 视口，浅色/深色均无横向溢出、无控制台错误、无外部请求。
-- 记录列表底部与玻璃标签栏贴合，滚动可完整查看 5 条记录。
+- 393×852 与 375×667 iPhone 视口，浅色/深色均无横向溢出、无控制台错误、无外部请求。
+- 5 条示例记录完整可用；列表底部与玻璃标签栏顶部贴合，滚动可完整查看。
+- Tabbar 实际使用 `backdrop-filter: blur(24px) saturate(225%) brightness(1.06) contrast(1.05)`；浅色/深色均截取了底部特写（`screenshots/tabbar-light.png`、`screenshots/tabbar-dark.png`）。
 - 滚动后 F7 大标题收拢为居中小标题。
 - 点击 `+`、记录行和其他 Tab 会弹出 F7 Toast，说明对应页面待完整改造。
 - `Inter var` 在 Linux 无头浏览器中实际加载；iPhone 上将优先使用 SF Pro。
