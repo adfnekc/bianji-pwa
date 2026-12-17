@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>便记</title>
+  <meta name="description" content="便记：离线优先的排便健康记录，数据只保存在本机。">
+  <meta name="theme-color" content="#f5ede4">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="便记">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div id="app" class="app"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="boot" class="boot" aria-hidden="true">
+    <div class="boot-card glass">
+      <img src="./icons/icon-192.png" width="72" height="72" alt="">
+      <span class="boot-name">便记</span>
+      <span class="boot-note">只保存在这台设备</span>
+      <span class="boot-shimmer"></span>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">便记需要启用 JavaScript 才能记录数据，所有数据只保存在你的设备上。</div>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "bianji-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "便记 — 离线优先的 iOS 主屏幕 Web App",
+  "scripts": {
+    "test": "TZ=Asia/Shanghai node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "pack": "bash scripts/package.sh"
+  }
+}
