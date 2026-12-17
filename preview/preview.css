@@ -1,0 +1,169 @@
+/* 便记 · Framework7 v9 首页预览专用样式（仅补充首页内容排版，不替代 F7 组件样式） */
+
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./vendor/framework7/icons/Framework7Icons-Regular.woff2') format('woff2'),
+    url('./vendor/framework7/icons/Framework7Icons-Regular.woff') format('woff');
+}
+
+.f7-icons {
+  font-family: 'Framework7 Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 首页主卡片 */
+.page-content {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.page-content > .block-title {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.hero-card {
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.hero-card .card-content {
+  padding: 16px 20px 14px;
+}
+
+.hero-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero-head .hero-date {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hero-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.hero-value strong {
+  color: var(--f7-text-color);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-value span {
+  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 11px;
+  border-top: 0.5px solid var(--f7-list-item-border-color, rgba(60, 60, 67, 0.2));
+}
+
+.hero-grid span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  font-size: 13px;
+}
+
+.hero-grid strong {
+  display: block;
+  color: var(--f7-text-color);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* 最近记录列表：只做字号与行距的克制补充，列表/分隔线/箭头全部由 F7 提供 */
+.record-list {
+  margin-top: 0;
+  --f7-list-item-padding-vertical: 8px;
+  --f7-list-item-min-height: 68px;
+}
+
+.record-list .item-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.record-list .item-after {
+  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-list .item-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  font-size: 14px;
+}
+
+.record-list .item-text {
+  margin-top: 2px;
+  color: var(--f7-list-item-text-text-color, rgba(60, 60, 67, 0.45));
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.record-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 122, 255, 0.12);
+  color: #007aff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .record-badge {
+  background: rgba(10, 132, 255, 0.22);
+  color: #64b5ff;
+}
+
+.stool-dot {
+  flex: none;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+}

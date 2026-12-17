@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" class="ios">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#efeff4">
+  <title>便记 · 首页预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./vendor/framework7/framework7-bundle.min.css">
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <div id="app">
+    <div class="view view-main view-init safe-areas">
+      <div class="page">
+        <div class="navbar navbar-large navbar-transparent">
+          <div class="navbar-bg"></div>
+          <div class="navbar-inner navbar-inner-centered-title">
+            <div class="title sliding">便记</div>
+            <div class="right">
+              <a class="link icon-only" role="button" tabindex="0" aria-label="记录一次" data-preview="add">
+                <i class="icon f7-icons" aria-hidden="true">plus</i>
+              </a>
+            </div>
+            <div class="title-large">
+              <div class="title-large-text">便记</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <div class="card hero-card">
+            <div class="card-content">
+              <div class="hero-head">
+                <span>今日</span>
+                <span class="hero-date" id="heroDate">12月17日 周四</span>
+              </div>
+              <div class="hero-value">
+                <strong>2</strong><span>次</span>
+              </div>
+              <div class="hero-grid">
+                <div><span>上次</span><strong id="lastText">55 分钟前</strong></div>
+                <div><span>本周已记录</span><strong>6 次</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="block-title">最近记录</div>
+          <div class="list media-list inset list-strong-ios list-outline-ios list-dividers-ios record-list">
+            <ul id="recordList"></ul>
+          </div>
+        </div>
+
+        <div class="toolbar toolbar-bottom tabbar tabbar-icons">
+          <div class="toolbar-inner">
+            <div class="toolbar-pane">
+              <a class="tab-link tab-link-active" role="button" tabindex="0" data-preview="tab" data-label="首页">
+                <i class="icon f7-icons" aria-hidden="true">house_fill</i>
+                <span class="tabbar-label">首页</span>
+              </a>
+              <a class="tab-link" role="button" tabindex="0" data-preview="tab" data-label="日历">
+                <i class="icon f7-icons" aria-hidden="true">calendar</i>
+                <span class="tabbar-label">日历</span>
+              </a>
+              <a class="tab-link" role="button" tabindex="0" data-preview="tab" data-label="统计">
+                <i class="icon f7-icons" aria-hidden="true">chart_bar</i>
+                <span class="tabbar-label">统计</span>
+              </a>
+              <a class="tab-link" role="button" tabindex="0" data-preview="tab" data-label="设置">
+                <i class="icon f7-icons" aria-hidden="true">gear</i>
+                <span class="tabbar-label">设置</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/framework7/framework7-bundle.min.js"></script>
+  <script src="./preview.js"></script>
+</body>
+</html>
