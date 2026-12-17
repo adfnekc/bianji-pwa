@@ -1,4 +1,5 @@
-/* 便记 · Framework7 v9 首页预览专用样式（仅补充首页内容排版，不替代 F7 组件样式） */
+/* 便记 · Framework7 v9 iOS 26 视觉预览
+   F7 提供结构、交互与组件；这里叠加 Apple 风格的系统排版、壁纸层、Liquid Glass 材质与排版细节。 */
 
 @font-face {
   font-family: 'Framework7 Icons';
@@ -6,6 +7,15 @@
   font-weight: 400;
   src: url('./vendor/framework7/icons/Framework7Icons-Regular.woff2') format('woff2'),
     url('./vendor/framework7/icons/Framework7Icons-Regular.woff') format('woff');
+}
+
+/* 非 Apple 设备上的 SF Pro 近似回退；iPhone/iPad/Mac 会优先使用系统 SF Pro */
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./vendor/fonts/inter/InterVariable-latin.woff2') format('woff2');
 }
 
 .f7-icons {
@@ -25,22 +35,275 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 首页主卡片 */
+/* ---------- 主题令牌（Apple 系统语义色 + 玻璃材质） ---------- */
+
+html.ios {
+  color-scheme: light;
+  --ink: #1c1c1e;
+  --muted: rgba(60, 60, 67, 0.6);
+  --muted-soft: rgba(60, 60, 67, 0.46);
+  --hairline: rgba(60, 60, 67, 0.14);
+  --page-bg: #f2f2f7;
+  --system-blue: #007aff;
+
+  --f7-font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter var',
+    'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', Arial, sans-serif;
+  --f7-page-bg-color: #f2f2f7;
+  --f7-theme-color: #007aff;
+  --f7-theme-color-rgb: 0, 122, 255;
+  --f7-tabbar-link-inactive-color: rgba(60, 60, 67, 0.62);
+  --f7-tabbar-link-active-color: #007aff;
+  --f7-tabbar-link-highlight-bg-color: rgba(255, 255, 255, 0.34);
+  --f7-tabbar-link-highlight-active-bg-color: rgba(255, 255, 255, 0.7);
+  --f7-glass-shadow-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 3px 10px rgba(0, 0, 0, 0.1);
+
+  --f7-glass-bg-color: rgba(255, 255, 255, 0.4);
+  --f7-glass-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.95), inset 0 -0.5px 0 rgba(0, 0, 0, 0.07),
+    inset 0 0 14px rgba(255, 255, 255, 0.14), 0 14px 34px rgba(40, 25, 70, 0.2);
+
+  --glass-bg: rgba(255, 255, 255, 0.38);
+  --glass-bg-strong: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.96);
+  --glass-edge-dark: rgba(0, 0, 0, 0.07);
+  --glass-shadow: 0 22px 48px rgba(45, 30, 76, 0.16), 0 2px 8px rgba(30, 22, 48, 0.06);
+}
+
+html.ios.dark {
+  color-scheme: dark;
+  --ink: #ffffff;
+  --muted: rgba(235, 235, 245, 0.6);
+  --muted-soft: rgba(235, 235, 245, 0.48);
+  --hairline: rgba(235, 235, 245, 0.16);
+  --page-bg: #000000;
+  --system-blue: #0a84ff;
+
+  --f7-page-bg-color: #000000;
+  --f7-theme-color: #0a84ff;
+  --f7-theme-color-rgb: 10, 132, 255;
+  --f7-tabbar-link-inactive-color: rgba(235, 235, 245, 0.58);
+  --f7-tabbar-link-active-color: #0a84ff;
+  --f7-tabbar-link-highlight-bg-color: rgba(255, 255, 255, 0.13);
+  --f7-tabbar-link-highlight-active-bg-color: rgba(255, 255, 255, 0.19);
+  --f7-glass-shadow-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 3px 12px rgba(0, 0, 0, 0.3);
+
+  --f7-glass-bg-color: rgba(40, 40, 48, 0.46);
+  --f7-glass-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.32), inset 0 -0.5px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 14px rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.48);
+
+  --glass-bg: rgba(36, 36, 44, 0.44);
+  --glass-bg-strong: rgba(34, 34, 42, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.3);
+  --glass-edge-dark: rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.ios,
+html.ios body {
+  background-color: var(--page-bg);
+}
+
+html.ios body {
+  font-family: var(--f7-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+#app,
+#app .view,
+#app .page {
+  background: transparent !important;
+}
+
+/* ---------- 环境光：Apple 风格柔和壁纸（非射线） ---------- */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--page-bg);
+}
+
+.ambient-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 440px;
+  background:
+    radial-gradient(62% 88% at 8% 2%, #ffbe8f 0%, rgba(255, 190, 143, 0) 68%),
+    radial-gradient(52% 80% at 94% 0%, #a9c9ff 0%, rgba(169, 201, 255, 0) 70%),
+    radial-gradient(48% 66% at 58% 30%, #ffb3c7 0%, rgba(255, 179, 199, 0) 72%),
+    radial-gradient(56% 78% at 86% 62%, #cdbcff 0%, rgba(205, 188, 255, 0) 72%),
+    radial-gradient(48% 68% at 22% 78%, #ffe4b2 0%, rgba(255, 228, 178, 0) 74%),
+    linear-gradient(180deg, #ffd9c2 0%, #e9e0ff 62%, #f2f2f7 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 92%);
+}
+
+.ambient-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 320px;
+  background:
+    radial-gradient(55% 92% at 14% 110%, rgba(186, 168, 255, 0.7) 0%, rgba(186, 168, 255, 0) 70%),
+    radial-gradient(48% 86% at 88% 110%, rgba(158, 214, 255, 0.68) 0%, rgba(158, 214, 255, 0) 72%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+}
+
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+html.ios.dark .ambient-top {
+  background:
+    radial-gradient(62% 88% at 6% 2%, #7a355f 0%, rgba(122, 53, 95, 0) 66%),
+    radial-gradient(52% 80% at 95% 0%, #1f3f7d 0%, rgba(31, 63, 125, 0) 68%),
+    radial-gradient(46% 66% at 58% 28%, #6a2f55 0%, rgba(106, 47, 85, 0) 72%),
+    radial-gradient(56% 78% at 88% 62%, #3a2c78 0%, rgba(58, 44, 120, 0) 72%),
+    radial-gradient(46% 66% at 18% 78%, #5c3620 0%, rgba(92, 54, 32, 0) 72%),
+    linear-gradient(180deg, #1c1326 0%, #0a0a10 64%, #000 100%);
+}
+
+html.ios.dark .ambient-bottom {
+  background:
+    radial-gradient(55% 92% at 14% 110%, rgba(80, 63, 160, 0.62) 0%, rgba(80, 63, 160, 0) 70%),
+    radial-gradient(48% 86% at 88% 110%, rgba(38, 89, 160, 0.58) 0%, rgba(38, 89, 160, 0) 72%);
+}
+
+html.ios.dark .ambient-grain {
+  opacity: 0.16;
+  mix-blend-mode: screen;
+}
+
+/* ---------- 页面排版 ---------- */
+
 .page-content {
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
 }
 
 .page-content > .block-title {
-  margin-top: 22px;
-  margin-bottom: 8px;
+  margin: 20px 16px 10px;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.hero-card {
-  margin-top: 2px;
-  margin-bottom: 4px;
+/* 大标题：SF Pro / Inter Display 风格 */
+html.ios .navbar .title-large-text {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
 }
 
-.hero-card .card-content {
+html.ios .navbar .title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- 顶部玻璃按钮与滚动后的玻璃导航栏 ---------- */
+
+html.ios .navbar .right,
+html.ios .navbar .left,
+html.ios .navbar .navbar-pane {
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
+  backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
+  background-color: var(--f7-glass-bg-color) !important;
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.14) 100%) !important;
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 0 -1px 0.5px rgba(0, 0, 0, 0.07),
+    inset 0 0 16px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(40, 25, 70, 0.2) !important;
+}
+
+html.ios.dark .navbar .right,
+html.ios.dark .navbar .left,
+html.ios.dark .navbar .navbar-pane {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.08) 100%) !important;
+  border-color: var(--glass-border);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.34), inset 0 -0.5px 0 rgba(0, 0, 0, 0.36),
+    inset 0 0 16px rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.46) !important;
+}
+
+html.ios .navbar .right .link,
+html.ios .navbar .left .link {
+  color: var(--ink) !important;
+}
+
+html.ios .navbar-bg::before {
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+}
+
+html.ios .navbar-bg::after {
+  background-image: linear-gradient(to bottom, rgba(242, 242, 247, 0.74) var(--f7-safe-area-top, 0px), rgba(242, 242, 247, 0.42) 55%, rgba(242, 242, 247, 0) 100%) !important;
+}
+
+html.ios.dark .navbar-bg::after {
+  background-image: linear-gradient(to bottom, rgba(16, 16, 20, 0.82) var(--f7-safe-area-top, 0px), rgba(16, 16, 20, 0.5) 55%, rgba(16, 16, 20, 0) 100%) !important;
+}
+
+/* ---------- 今日玻璃卡片 ---------- */
+
+html.ios .hero-card {
+  position: relative;
+  margin: 2px 16px 0;
+  border-radius: 28px;
+  background: linear-gradient(152deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.3) 46%, rgba(255, 255, 255, 0.46) 100%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: 0 22px 46px rgba(57, 38, 96, 0.18), 0 2px 8px rgba(40, 28, 62, 0.07),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 0 -1px 0.5px rgba(255, 255, 255, 0.2),
+    inset 0 0 26px rgba(255, 255, 255, 0.16) !important;
+  overflow: hidden;
+}
+
+html.ios .hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 14% 0%, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.12) 100%);
+}
+
+html.ios.dark .hero-card {
+  background: linear-gradient(152deg, rgba(72, 66, 96, 0.5) 0%, rgba(36, 34, 50, 0.32) 46%, rgba(52, 44, 78, 0.42) 100%) !important;
+  border-color: var(--glass-border);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.32), inset 0 -0.5px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 26px rgba(255, 255, 255, 0.06) !important;
+}
+
+html.ios.dark .hero-card::before {
+  background: radial-gradient(120% 100% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+html.ios .hero-card .card-content {
+  position: relative;
+  z-index: 1;
   padding: 16px 20px 14px;
 }
 
@@ -48,7 +311,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  color: var(--muted);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -63,20 +326,21 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin: 4px 0 10px;
+  margin: 4px 0 12px;
 }
 
 .hero-value strong {
-  color: var(--f7-text-color);
-  font-size: 58px;
+  color: var(--ink);
+  font-size: 60px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 .hero-value span {
-  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  color: var(--muted);
   font-size: 17px;
   font-weight: 500;
 }
@@ -86,55 +350,72 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding-top: 11px;
-  border-top: 0.5px solid var(--f7-list-item-border-color, rgba(60, 60, 67, 0.2));
+  border-top: 0.5px solid var(--hairline);
 }
 
 .hero-grid span {
   display: block;
   margin-bottom: 3px;
-  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  color: var(--muted);
   font-size: 13px;
 }
 
 .hero-grid strong {
   display: block;
-  color: var(--f7-text-color);
+  color: var(--ink);
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-/* 最近记录列表：只做字号与行距的克制补充，列表/分隔线/箭头全部由 F7 提供 */
-.record-list {
+/* ---------- 最近记录：标准分组列表 + 毛玻璃容器 ---------- */
+
+html.ios .record-list {
   margin-top: 0;
-  --f7-list-item-padding-vertical: 8px;
-  --f7-list-item-min-height: 68px;
+  margin-left: 16px;
+  margin-right: 16px;
+  --f7-list-inset-border-radius: 26px;
+  --f7-list-item-border-color: var(--hairline);
+  border-radius: 26px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0.5px var(--glass-rim), inset 0 -1px 0.5px var(--glass-edge-dark);
+  overflow: hidden;
 }
 
-.record-list .item-title {
+html.ios .record-list > ul {
+  background: transparent !important;
+  border-radius: 26px;
+}
+
+html.ios .record-list .item-title {
+  color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.record-list .item-after {
-  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+html.ios .record-list .item-after {
+  color: var(--muted);
   font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
-.record-list .item-subtitle {
+html.ios .record-list .item-subtitle {
   display: flex;
   align-items: center;
   gap: 6px;
   margin-top: 1px;
-  color: var(--f7-block-title-text-color, rgba(60, 60, 67, 0.6));
+  color: var(--muted);
   font-size: 14px;
 }
 
-.record-list .item-text {
+html.ios .record-list .item-text {
   margin-top: 2px;
-  color: var(--f7-list-item-text-text-color, rgba(60, 60, 67, 0.45));
+  color: var(--muted-soft);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -142,19 +423,19 @@
 .record-badge {
   width: 38px;
   height: 38px;
-  border-radius: 11px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 122, 255, 0.12);
-  color: #007aff;
+  background: rgba(0, 122, 255, 0.13);
+  color: var(--system-blue);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
-.dark .record-badge {
+html.ios.dark .record-badge {
   background: rgba(10, 132, 255, 0.22);
   color: #64b5ff;
 }
@@ -166,4 +447,50 @@
   height: 9px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 底部液态玻璃标签栏 ---------- */
+
+html.ios .toolbar-pane {
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
+  backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
+  background-color: var(--f7-glass-bg-color) !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.14) 100%) !important;
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 0 -1px 0.5px rgba(0, 0, 0, 0.08),
+    inset 0 0 18px rgba(255, 255, 255, 0.14), 0 18px 40px rgba(38, 24, 64, 0.28) !important;
+}
+
+html.ios.dark .toolbar-pane {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.09) 100%) !important;
+  border-color: var(--glass-border);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.36), inset 0 -0.5px 0 rgba(0, 0, 0, 0.4),
+    inset 0 0 18px rgba(255, 255, 255, 0.05), 0 18px 42px rgba(0, 0, 0, 0.58) !important;
+}
+
+html.ios .toolbar-pane .tab-link {
+  transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+html.ios .toolbar-pane .tab-link .icon {
+  filter: drop-shadow(0 1px 0.5px rgba(255, 255, 255, 0.35));
+}
+
+html.ios.dark .toolbar-pane .tab-link .icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+html.ios .toolbar-pane .tab-link-active {
+  color: var(--f7-tabbar-link-active-color);
+}
+
+/* 预览提示 Toast 也使用玻璃材质 */
+html.ios .toast {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid var(--glass-border);
+}
+
+html.ios.dark .toast {
+  border-color: var(--glass-border);
 }

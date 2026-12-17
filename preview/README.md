@@ -1,26 +1,39 @@
-# 便记 · Framework7 v9 首页视觉预览
+# 便记 · Framework7 v9 首页视觉预览（Apple 玻璃/光影版）
 
-仅用于确认「iOS 26 风格」视觉方向。它是单页静态预览，不是完整应用，也没有接入真实记录/存储；点击按钮只会用 Framework7 Toast 说明这一点。
+仅用于确认「iOS 26 风格 + 玻璃光影」视觉方向。它是单页静态预览，不是完整应用，也没有接入真实记录/存储；点击按钮只会用 Framework7 Toast 说明这一点。
 
 ## 使用
 
 - 线上预览：<https://adfnekc.github.io/bianji-pwa/preview/>
 - 本地查看：在本目录运行 `python3 -m http.server 5180 --bind 127.0.0.1`，访问 `http://127.0.0.1:5180/`。
-- 浅色/深色外观跟随设备的系统设置。
+- 浅色/深色外观跟随设备系统设置；支持 iPhone 视口，无外部请求。
 
 ## 依赖
 
 - Framework7 v9.4.0（MIT），vendored 在 `vendor/framework7/`，未使用 CDN。
   - <https://framework7.io/>
 - Framework7 Icons（MIT），vendored 在 `vendor/framework7/icons/`。
+- Inter Variable（SIL OFL 1.1），vendored 在 `vendor/fonts/inter/`，仅作为非 Apple 设备上的 SF Pro 近似回退；Apple 设备上仍使用系统 SF Pro。
 
-## 这个预览用了什么
+## 这一版怎么做了「玻璃和光影」
 
-- 大标题透明导航栏 + 玻璃圆形 `+` 按钮
-- 系统分组灰背景、白色圆角卡片、inset 分组列表
-- Framework7 Icons 的首页/日历/统计/设置图标
-- iOS 26 玻璃胶囊标签栏（`.toolbar-pane`）
-- F7 Toast（点击交互时出现）
-- 列表行是标准 `media-list` 结构（开发者注意：F7 中带多行内容的媒体列表需要 `media-list` 类）
+F7 原生只提供较克制的平台玻璃基底；只在纯灰背景上使用，几乎看不出材质。这次在 F7 组件上补了 Apple 风的材质与光影层：
 
-确认效果后，再把完整功能（记录增改删、日历、统计、设置、备份、离线 PWA）按 Framework7 的组件规范迁移到应用中。
+- 柔和多色壁纸光场（暖橙、粉、长春花蓝、天蓝），顶部渐隐到系统分组灰；底部有淡紫/蓝反光，用于映出标签栏材质。
+- **今日卡片**：28px 圆角、半透明渐变、`backdrop-filter: blur(28px) saturate(190%)`、高光边、内阴影和柔和外投影。
+- **最近记录**：仍是 F7 `media-list` 结构，外容器改成 26px 圆角毛玻璃 + 高光描边；列表行、分隔线、箭头都保持 F7 原生。
+- **顶部 `+` 按钮**：玻璃圆形浮按钮；**底部标签栏**：F7 `toolbar-pane` 加深毛玻璃、内高光、边缘亮线和外投影，未选中项改为系统灰、选中项为主题蓝。
+- 大标题收拢、安全区、Tabbar 与列表的滚动关系仍由 Framework7 管理。
+- 排版优先 `-apple-system / SF Pro`，在非 Apple 设备回退到 Inter Variable；正文颜色使用语义变量。
+- 深色模式单独调了材质与壁纸：深靛紫/琥珀光、深色玻璃与白色主文字，不是简单反色。
+
+## 验收记录
+
+- 393×852 iPhone 视口，浅色/深色均无横向溢出、无控制台错误、无外部请求。
+- 记录列表底部与玻璃标签栏贴合，滚动可完整查看 5 条记录。
+- 滚动后 F7 大标题收拢为居中小标题。
+- 点击 `+`、记录行和其他 Tab 会弹出 F7 Toast，说明对应页面待完整改造。
+- `Inter var` 在 Linux 无头浏览器中实际加载；iPhone 上将优先使用 SF Pro。
+- 仍未在真实 iPhone Safari 上验收；真机需确认动态模糊、安全区、壁纸与字体渲染。
+
+确认效果后，再把完整功能（记录增改删、日历、统计、设置、备份、离线 PWA）按 Framework7 组件规范迁移到应用中。

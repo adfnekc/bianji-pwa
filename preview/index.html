@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#efeff4">
+  <meta name="theme-color" content="#f2f2f7">
   <title>便记 · 首页预览</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./vendor/framework7/framework7-bundle.min.css">
   <link rel="stylesheet" href="./preview.css">
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-top"></div>
+    <div class="ambient-bottom"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
   <div id="app">
     <div class="view view-main view-init safe-areas">
       <div class="page">
@@ -47,7 +53,7 @@
           </div>
 
           <div class="block-title">最近记录</div>
-          <div class="list media-list inset list-strong-ios list-outline-ios list-dividers-ios record-list">
+          <div class="list media-list inset list-strong-ios list-dividers-ios record-list">
             <ul id="recordList"></ul>
           </div>
         </div>
